@@ -62,9 +62,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cta { display: block; margin-top: 28px; text-align: center; background: #22c55e; color: #052e13; font-weight: 800; padding: 16px; border-radius: 12px; text-decoration: none; transition: .2s; }
 .cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
-
 /* ===== RESPONSIVE ===== */
-.gallery, .info { min-width: 0; }   /* deja que la columna se achique en celular */
+.gallery, .info { min-width: 0; }
 img { max-width: 100%; }
 
 @media (max-width: 900px) {
@@ -85,7 +84,6 @@ img { max-width: 100%; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs button { flex: 0 0 auto; white-space: nowrap; padding: 10px 14px; }
 
-  /* los diseños (F11, F5...) pasan a una sola fila deslizable */
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 16px; padding: 0 12px 4px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chips button { flex: 0 0 auto; white-space: nowrap; }
@@ -96,10 +94,33 @@ img { max-width: 100%; }
   .nav.next { right: 8px; }
   .thumbs button { flex-basis: 60px; height: 60px; }
 
-  .swatches { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); max-height: 220px; }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, auto);
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .swatches button {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding: 0 0 100% 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+  .swatches img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .sizes { grid-template-columns: repeat(5, 1fr); }
   .sizes button { padding: 12px 0; }
 
-  /* el botón de WhatsApp queda siempre a mano */
   .cta { position: sticky; bottom: 12px; z-index: 5; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); }
 }

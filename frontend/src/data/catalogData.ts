@@ -206,9 +206,7 @@ export const CATALOG: Brand[] = [
             sizes: SIZES,
           },
         ],
-        
       },
-      
     ],
   },
   {
@@ -243,7 +241,7 @@ export const CATALOG: Brand[] = [
             id: 'futsal-f5',
             title: 'Nike Futsal',
             badge: 'Fútbol sala',
-            price: 140.000, 
+            price: 140000,
             folder: 'nike/futsal/futsal',
             layout: 'folders',
             sizes: SIZES,
@@ -308,38 +306,37 @@ export const CATALOG: Brand[] = [
       },
     ],
   },
-{
-  id: 'kids',
-  name: 'Kids',
-  models: [
-    {
-      id: 'kids',
-      name: 'Botines Kids',
-      tagline: 'Talle 27 al 35',
-      designs: [
-        {
-          id: 'kids-f11',
-          title: 'Kids · Fútbol 11',
-          badge: 'Fútbol 11',
-          price: 140000,
-          folder: 'kids/f11',
-          layout: 'folders',
-          sizes: SIZES_KIDS,
-        },
-        {
-          id: 'kids-f5',
-          title: 'Kids · Fútbol 5',
-          badge: 'Fútbol 5',
-          price: 140000,
-          folder: 'kids/f5',
-          layout: 'folders',
-          sizes: SIZES_KIDS,
-        },
-      ],
-      
-    },
-  ],
-},
+  {
+    id: 'kids',
+    name: 'Kids',
+    models: [
+      {
+        id: 'kids',
+        name: 'Botines Kids',
+        tagline: 'Talle 27 al 35',
+        designs: [
+          {
+            id: 'kids-f11',
+            title: 'Kids · Fútbol 11',
+            badge: 'Fútbol 11',
+            price: 140000,
+            folder: 'kids/f11',
+            layout: 'folders',
+            sizes: SIZES_KIDS,
+          },
+          {
+            id: 'kids-f5',
+            title: 'Kids · Fútbol 5',
+            badge: 'Fútbol 5',
+            price: 140000,
+            folder: 'kids/f5',
+            layout: 'folders',
+            sizes: SIZES_KIDS,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const PRECIO_F11 = 150000;

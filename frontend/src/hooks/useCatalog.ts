@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { BOOTS_CATALOG, Brand } from '../data/bootsData';
+import { CATALOG, Brand } from '../data/catalogData';
 
 export const useCatalog = () => {
-  const [openBrandId, setOpenBrandId] = useState<string | null>(BOOTS_CATALOG[0]?.id || null);
+  const [openBrandId, setOpenBrandId] = useState<string | null>(CATALOG[0]?.id ?? null);
   const [selectedModelId, setSelectedModelId] = useState<string | null>(null);
-  
+
   // Diccionario para almacenar el color seleccionado por ID de diseño: { [designId]: colorId }
   const [selectedColors, setSelectedColors] = useState<Record<string, string>>({});
 
@@ -19,17 +19,17 @@ export const useCatalog = () => {
   const handleColorChange = (designId: string, colorId: string) => {
     setSelectedColors((prev) => ({
       ...prev,
-      [designId]: colorId
+      [designId]: colorId,
     }));
   };
 
   return {
-    catalog: BOOTS_CATALOG as Brand[],
+    catalog: CATALOG as Brand[],
     openBrandId,
     selectedModelId,
     selectedColors,
     toggleBrand,
     selectModel,
-    handleColorChange
+    handleColorChange,
   };
 };

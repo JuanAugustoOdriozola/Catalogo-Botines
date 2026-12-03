@@ -116,6 +116,7 @@ export default function Catalog() {
           {CATALOG.map((b) => (
             <button
               key={b.id}
+              type="button"
               className={b.id === brandId ? "active" : ""}
               onClick={() => pickBrand(b.id)}
             >
@@ -135,6 +136,7 @@ export default function Catalog() {
             {brand.models.map((m) => (
               <button
                 key={m.id}
+                type="button"
                 className={m.id === model?.id ? "active" : ""}
                 onClick={() => pickModel(m.id)}
               >
@@ -149,6 +151,7 @@ export default function Catalog() {
               {model.designs.map((d) => (
                 <button
                   key={d.id}
+                  type="button"
                   className={d.id === design?.id ? "active" : ""}
                   onClick={() => pickDesign(d.id)}
                 >
@@ -191,6 +194,7 @@ export default function Catalog() {
               {variant.images.length > 1 && (
                 <>
                   <button
+                    type="button"
                     className="nav prev"
                     onClick={() =>
                       setImgIdx(
@@ -202,6 +206,7 @@ export default function Catalog() {
                     ‹
                   </button>
                   <button
+                    type="button"
                     className="nav next"
                     onClick={() =>
                       setImgIdx((imgIdx + 1) % variant.images.length)
@@ -219,10 +224,11 @@ export default function Catalog() {
               {variant.images.map((src, i) => (
                 <button
                   key={src}
+                  type="button"
                   className={i === imgIdx ? "active" : ""}
                   onClick={() => setImgIdx(i)}
                 >
-                  <img src={src} alt={`Vista ${i + 1}`} loading="lazy" />
+                  <img src={src} alt={`Vista ${i + 1}`} />
                 </button>
               ))}
             </div>
@@ -242,11 +248,12 @@ export default function Catalog() {
               {variants.map((v) => (
                 <button
                   key={v.id}
+                  type="button"
                   title={v.label}
                   className={v.id === variant.id ? "active" : ""}
                   onClick={() => pickVariant(v.id)}
                 >
-                  <img src={v.images[0]} alt={v.label} loading="lazy" />
+                  <img src={v.images[0]} alt={v.label} />
                 </button>
               ))}
             </div>
@@ -256,6 +263,7 @@ export default function Catalog() {
               {design.sizes.map((s) => (
                 <button
                   key={s}
+                  type="button"
                   className={s === size ? "active" : ""}
                   onClick={() => setSize(s)}
                 >
