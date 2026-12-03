@@ -261,7 +261,7 @@ export const CATALOG: Brand[] = [
         designs: [
           {
             id: 'puma-1-con-cordones-f11',
-            title: 'Puma 1 · Con cordones',
+            title: 'Puma 1 ',
             badge: 'Fútbol 11',
             price: 149999,
             folder: 'puma/f11-cordones',
@@ -286,19 +286,10 @@ export const CATALOG: Brand[] = [
         designs: [
           {
             id: 'puma-2-con-cordones-f11',
-            title: 'Puma 2 · Con cordones',
+            title: 'Puma 2',
             badge: 'Fútbol 11',
             price: 149999,
             folder: 'puma/f11-cordones-2',
-            layout: 'folders',
-            sizes: SIZES,
-          },
-          {
-            id: 'puma-2-f5',
-            title: 'Puma 2',
-            badge: 'Fútbol 5',
-            price: 149999,
-            folder: 'puma/f5-2',
             layout: 'folders',
             sizes: SIZES,
           },
