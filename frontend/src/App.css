@@ -96,27 +96,7 @@ img { max-width: 100%; }
   .nav.next { right: 8px; }
   .thumbs button { flex-basis: 60px; height: 60px; }
 
-  .swatches {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: 8px;
-    max-height: 220px;
-    overflow-y: auto;
-  }
-  .swatches button {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    aspect-ratio: 1 / 1;
-    padding: 0;
-  }
-  .swatches img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); max-height: 220px; }
   .sizes { grid-template-columns: repeat(5, 1fr); }
   .sizes button { padding: 12px 0; }
 
