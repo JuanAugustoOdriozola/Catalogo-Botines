@@ -4,16 +4,59 @@ import { loadVariants } from "../data/loadVariants";
 import { loadFolderVariants } from "../data/loadFolders";
 
 const WHATSAPP = "542314548984"; // 👈 poné tu número
+const STORAGE_KEY = "catalogo_botines_state_v1";
 const money = (n) => "$ " + n.toLocaleString("es-AR");
 
-export default function Catalog() {
-  const [brandId, setBrandId] = useState(CATALOG[0].id);
-  const brand = CATALOG.find((b) => b.id === brandId);
+function readSavedState() {
+  let saved = {};
 
-  const [modelId, setModelId] = useState(brand.models[0]?.id);
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch {
+    // ignorar si sessionStorage no está disponible
+  }
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("brand")) saved.brandId = params.get("brand");
+    if (params.get("model")) saved.modelId = params.get("model");
+    if (params.get("design")) saved.designId = params.get("design");
+    if (params.get("color")) saved.variantId = params.get("color");
+    if (params.get("size")) saved.size = Number(params.get("size"));
+  } catch {
+    // ignorar si URLSearchParams falla
+  }
+
+  const brand = CATALOG.find((b) => b.id === saved.brandId) ?? CATALOG[0];
+  const model =
+    brand.models.find((m) => m.id === saved.modelId) ?? brand.models[0];
+  const design =
+    model?.designs.find((d) => d.id === saved.designId) ?? model?.designs[0];
+  const size =
+    typeof saved.size === "number" && design?.sizes.includes(saved.size)
+      ? saved.size
+      : null;
+
+  return {
+    brandId: brand.id,
+    modelId: model?.id ?? null,
+    designId: design?.id ?? null,
+    variantId: saved.variantId || null,
+    size,
+  };
+}
+
+export default function Catalog() {
+  const initial = useMemo(() => readSavedState(), []);
+
+  const [brandId, setBrandId] = useState(initial.brandId);
+  const brand = CATALOG.find((b) => b.id === brandId) ?? CATALOG[0];
+
+  const [modelId, setModelId] = useState(initial.modelId);
   const model = brand.models.find((m) => m.id === modelId) ?? brand.models[0];
 
-  const [designId, setDesignId] = useState(model?.designs[0]?.id);
+  const [designId, setDesignId] = useState(initial.designId);
   const design =
     model?.designs.find((d) => d.id === designId) ?? model?.designs[0];
 
@@ -29,13 +72,52 @@ export default function Catalog() {
         );
   }, [design]);
 
-  const [variantId, setVariantId] = useState(null);
+  const [variantId, setVariantId] = useState(initial.variantId);
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
 
   const [imgIdx, setImgIdx] = useState(0);
-  const [size, setSize] = useState(null);
+  const [size, setSize] = useState(initial.size);
   const [zoom, setZoom] = useState({ on: false, x: 50, y: 50 });
   const touchX = useRef(null);
+
+  useEffect(() => {
+    const activeBrandId = brand?.id ?? null;
+    const activeModelId = model?.id ?? null;
+    const activeDesignId = design?.id ?? null;
+    const activeVariantId = variant?.id ?? null;
+
+    try {
+      window.sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          brandId: activeBrandId,
+          modelId: activeModelId,
+          designId: activeDesignId,
+          variantId: activeVariantId,
+          size,
+        }),
+      );
+    } catch {
+      // ignorar si el navegador bloquea storage
+    }
+
+    try {
+      const params = new URLSearchParams();
+      if (activeBrandId) params.set("brand", activeBrandId);
+      if (activeModelId) params.set("model", activeModelId);
+      if (activeDesignId) params.set("design", activeDesignId);
+      if (activeVariantId) params.set("color", activeVariantId);
+      if (size) params.set("size", String(size));
+
+      const query = params.toString();
+      const nextUrl = query
+        ? `${window.location.pathname}?${query}`
+        : window.location.pathname;
+      window.history.replaceState(null, "", nextUrl);
+    } catch {
+      // ignorar si Safari restringe replaceState
+    }
+  }, [brand?.id, model?.id, design?.id, variant?.id, size]);
 
   const reset = () => {
     setVariantId(null);
@@ -44,22 +126,26 @@ export default function Catalog() {
   };
 
   const pickBrand = (id) => {
-    const b = CATALOG.find((x) => x.id === id);
-    setBrandId(id);
-    setModelId(b.models[0]?.id);
-    setDesignId(b.models[0]?.designs[0]?.id);
+    const b = CATALOG.find((x) => x.id === id) ?? CATALOG[0];
+    setBrandId(b.id);
+    setModelId(b.models[0]?.id ?? null);
+    setDesignId(b.models[0]?.designs[0]?.id ?? null);
     reset();
   };
+
   const pickModel = (id) => {
     const m = brand.models.find((x) => x.id === id);
-    setModelId(id);
-    setDesignId(m.designs[0]?.id);
+    if (!m) return;
+    setModelId(m.id);
+    setDesignId(m.designs[0]?.id ?? null);
     reset();
   };
+
   const pickDesign = (id) => {
     setDesignId(id);
     reset();
   };
+
   const pickVariant = (id) => {
     setVariantId(id);
     setImgIdx(0);
@@ -90,6 +176,7 @@ export default function Catalog() {
   const onTouchStart = (e) => {
     touchX.current = e.touches[0].clientX;
   };
+
   const onTouchEnd = (e) => {
     if (touchX.current === null || !variant) return;
     const dx = e.changedTouches[0].clientX - touchX.current;
