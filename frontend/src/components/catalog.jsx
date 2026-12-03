@@ -238,18 +238,19 @@ export default function Catalog() {
               Color · <b>{variant.label}</b>{" "}
               <small>({variants.length} disponibles)</small>
             </h3>
-            <div className="swatches">
-              {variants.map((v) => (
-                <button
-                  key={v.id}
-                  title={v.label}
-                  className={v.id === variant.id ? "active" : ""}
-                  onClick={() => pickVariant(v.id)}
-                >
-                  <img src={v.images[0]} alt={v.label} loading="lazy" />
-                </button>
-              ))}
-            </div>
+           <div className="swatches">
+  {variants.map((v) => (
+    <button
+      key={v.id}
+      type="button"
+      title={v.label}
+      className={v.id === variant.id ? "active" : ""}
+      onClick={() => pickVariant(v.id)}
+    >
+      <img src={v.images[0]} alt={v.label} />
+    </button>
+  ))}
+</div>
 
             <h3>Talle (AR/EU)</h3>
             <div className="sizes">

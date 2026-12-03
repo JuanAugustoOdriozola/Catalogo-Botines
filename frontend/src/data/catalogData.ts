@@ -14,6 +14,7 @@ export interface Model { id: string; name: string; tagline: string; designs: Des
 export interface Brand { id: string; name: string; models: Model[] }
 
 const SIZES = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
+const SIZES_KIDS = [27, 28, 29, 30, 31, 32, 33, 34, 35];
 
 // Crea los 3 diseños estándar de un modelo de Nike
 const nikeDesigns = (model: string, name: string): Design[] => [
@@ -205,7 +206,9 @@ export const CATALOG: Brand[] = [
             sizes: SIZES,
           },
         ],
+        
       },
+      
     ],
   },
   {
@@ -249,7 +252,94 @@ export const CATALOG: Brand[] = [
       },
     ],
   },
-  { id: 'puma', name: 'Puma', models: [] },
+  {
+    id: 'puma',
+    name: 'Puma',
+    models: [
+      {
+        id: 'puma-1',
+        name: 'Puma 1',
+        tagline: 'Comodidad',
+        designs: [
+          {
+            id: 'puma-1-con-cordones-f11',
+            title: 'Puma 1 · Con cordones',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'puma/f11-cordones',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+          {
+            id: 'puma-1-f5',
+            title: 'Puma 1',
+            badge: 'Fútbol 5',
+            price: 149999,
+            folder: 'puma/f5',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+        ],
+      },
+      {
+        id: 'puma-2',
+        name: 'Puma 2',
+        tagline: 'Comodidad',
+        designs: [
+          {
+            id: 'puma-2-con-cordones-f11',
+            title: 'Puma 2 · Con cordones',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'puma/f11-cordones-2',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+          {
+            id: 'puma-2-f5',
+            title: 'Puma 2',
+            badge: 'Fútbol 5',
+            price: 149999,
+            folder: 'puma/f5-2',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+        ],
+      },
+    ],
+  },
+{
+  id: 'kids',
+  name: 'Kids',
+  models: [
+    {
+      id: 'kids',
+      name: 'Botines Kids',
+      tagline: 'Talle 27 al 35',
+      designs: [
+        {
+          id: 'kids-f11',
+          title: 'Kids · Fútbol 11',
+          badge: 'Fútbol 11',
+          price: 140000,
+          folder: 'kids/f11',
+          layout: 'folders',
+          sizes: SIZES_KIDS,
+        },
+        {
+          id: 'kids-f5',
+          title: 'Kids · Fútbol 5',
+          badge: 'Fútbol 5',
+          price: 140000,
+          folder: 'kids/f5',
+          layout: 'folders',
+          sizes: SIZES_KIDS,
+        },
+      ],
+      
+    },
+  ],
+},
 ];
 
 const PRECIO_F11 = 150000;
