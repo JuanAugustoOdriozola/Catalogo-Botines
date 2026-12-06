@@ -131,6 +131,31 @@ export const CATALOG: Brand[] = [
         ],
       },
       {
+        id: 'x',
+        name: 'Adidas X',
+        tagline: 'Velocidad',
+        designs: [
+          {
+            id: 'f50-2-con-cordones-f11',
+            title: 'Adidas X · Con cordones',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'adidas/X/f11',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+          {
+            id: 'f50-2-f5',
+            title: 'Adidas X ',
+            badge: 'Fútbol 5',
+            price: 149999,
+            folder: 'adidas/X/f5',
+            layout: 'folders',
+            sizes: SIZES,
+          },
+        ],
+      },
+      {
         id: 'predator',
         name: 'Predator',
         tagline: 'Efecto y potencia',
@@ -173,6 +198,7 @@ export const CATALOG: Brand[] = [
           },
         ],
       },
+      
       {
         id: 'copa',
         name: 'Copa',
