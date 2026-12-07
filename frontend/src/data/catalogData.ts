@@ -187,7 +187,7 @@ export const CATALOG: Brand[] = [
             title: 'Predator 26 · Con lengua',
             badge: 'Fútbol 11',
             price: 149999,
-            folder: 'adidas/predator-27/f11-lengua',
+            folder: 'adidas/predator/f11-lengua',
             layout: 'folders',
             sizes: SIZES,
           },
