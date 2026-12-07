@@ -4,17 +4,19 @@ export interface Design {
   badge: string;                       // Fútbol 11, Futsal, etc.
   price: number;
   folder: string;                      // relativa a src/assets
-  sizes: number[];
+  sizes?: number[];
   layout?: 'folders';                  // 'folders' = una carpeta por botín. Sin esto: formato viejo
   prefix?: string;                     // solo formato viejo
   colorNames?: Record<string, string>; // solo formato viejo
-  merge?: Record<string, string>;      // solo formato viejo
+  merge?: Record<string, string>;  
+  sizeRange?: [number, number];       // solo formato viejo
 }
 export interface Model { id: string; name: string; tagline: string; designs: Design[] }
 export interface Brand { id: string; name: string; models: Model[] }
 
-const SIZES = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
-const SIZES_KIDS = [27, 28, 29, 30, 31, 32, 33, 34, 35];
+const SIZES = [35, 35.5, 36, 36.5, 37, 37.5, 38, 38.5, 39, 39.5, 40, 40.5, 41, 41.5, 42, 42.5, 43, 43.5, 44, 44.5, 45];
+const SIZES_KIDS = [27, 27.5, 28, 28.5, 29, 29.5, 30, 30.5, 31, 31.5, 32, 32.5, 33, 33.5, 34, 34.5, 35];
+const SIZES_X = [39, 39.5, 40, 40.5, 41, 41.5, 42, 42.5, 43, 43.5, 44, 44.5, 45];
 
 // Crea los 3 diseños estándar de un modelo de Nike
 const nikeDesigns = (model: string, name: string): Design[] => [
@@ -142,7 +144,8 @@ export const CATALOG: Brand[] = [
             price: 149999,
             folder: 'adidas/X/f11',
             layout: 'folders',
-            sizes: SIZES,
+            sizes: SIZES_X,
+            sizeRange: [39, 45],
           },
           {
             id: 'f50-2-f5',
@@ -151,18 +154,19 @@ export const CATALOG: Brand[] = [
             price: 149999,
             folder: 'adidas/X/f5',
             layout: 'folders',
-            sizes: SIZES,
+            sizes: SIZES_X,
+            sizeRange: [39, 45],
           },
         ],
       },
       {
         id: 'predator',
-        name: 'Predator',
+        name: 'Predator 26',
         tagline: 'Efecto y potencia',
         designs: [
           {
             id: 'predator-sin-cordones-f11',
-            title: 'Predator · Sin cordones',
+            title: 'Predator 26 · Sin cordones',
             badge: 'Fútbol 11',
             price: 149999,
             folder: 'adidas/predator/f11',
@@ -171,7 +175,7 @@ export const CATALOG: Brand[] = [
           },
           {
             id: 'predator-con-cordones-f11',
-            title: 'Predator · Con cordones',
+            title: 'Predator 26 · Con cordones',
             badge: 'Fútbol 11',
             price: 149999,
             folder: 'adidas/predator/f11-cordones',
@@ -180,21 +184,69 @@ export const CATALOG: Brand[] = [
           },
           {
             id: 'predator-con-lengua-f11',
-            title: 'Predator · Con lengua',
+            title: 'Predator 26 · Con lengua',
             badge: 'Fútbol 11',
             price: 149999,
-            folder: 'adidas/predator/f11-lengua',
+            folder: 'adidas/predator-27/f11-lengua',
             layout: 'folders',
             sizes: SIZES,
           },
           {
             id: 'predator-f5',
-            title: 'Predator',
+            title: 'Predator 26',
             badge: 'Fútbol 5',
             price: 149999,
             folder: 'adidas/predator/f5',
             layout: 'folders',
             sizes: SIZES,
+          },
+        ],
+      },
+
+      {
+        id: 'predator-2',
+        name: 'Predator 27',
+        tagline: 'Efecto y potencia',
+        designs: [
+          {
+            id: 'predator-sin-cordones-f11-27',
+            title: 'Predator 27 · Sin cordones',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'adidas/predator-27/f11-sinCordones',
+            layout: 'folders',
+            sizes: SIZES,
+            sizeRange: [36, 45],
+          },
+          {
+            id: 'predator-con-cordones-f11-27',
+            title: 'Predator 27 · Con cordones',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'adidas/predator-27/f11-cordones',
+            layout: 'folders',
+            sizes: SIZES,
+            sizeRange: [36, 45],
+          },
+          {
+            id: 'predator-con-lengua-f11-27',
+            title: 'Predator 27 · Con lengua',
+            badge: 'Fútbol 11',
+            price: 149999,
+            folder: 'adidas/predator-27/f11-Lengua',
+            layout: 'folders',
+            sizes: SIZES,
+            sizeRange: [36, 45],
+          },
+          {
+            id: 'predator-f5-27',
+            title: 'Predator 27',
+            badge: 'Fútbol 5',
+            price: 149999,
+            folder: 'adidas/predator-27/f5',
+            layout: 'folders',
+            sizes: SIZES_X,
+            sizeRange: [36, 45],
           },
         ],
       },
@@ -257,6 +309,12 @@ export const CATALOG: Brand[] = [
         name: 'Mercurial 2',
         tagline: 'Velocidad',
         designs: nikeDesigns('mercurial-2', 'Mercurial 2').filter((d) => !d.id.includes('sin-cordones')),
+      },
+      {
+        id: 'tiempo',
+        name: 'Tiempo',
+        tagline: 'Control y precisión',
+        designs: nikeDesigns('tiempo', 'Tiempo').filter((d) => !d.id.includes('sin-cordones')),
       },
       {
         id: 'futsal',

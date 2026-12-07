@@ -345,19 +345,19 @@ export default function Catalog() {
               ))}
             </div>
 
-            <h3>Talle (AR/EU)</h3>
-            <div className="sizes">
-              {design.sizes.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={s === size ? "active" : ""}
-                  onClick={() => setSize(s)}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+              <h3>Talle (AR)</h3>
+              <div className="sizes">
+                {design.sizes.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={s === size ? "active" : ""}
+                    onClick={() => setSize(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
 
             <a className="cta" href={waLink} target="_blank" rel="noreferrer">
               Consultar por WhatsApp
