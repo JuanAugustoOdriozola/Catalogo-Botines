@@ -311,6 +311,12 @@ export const CATALOG: Brand[] = [
         designs: nikeDesigns('mercurial-2', 'Mercurial 2').filter((d) => !d.id.includes('sin-cordones')),
       },
       {
+        id: 'mercurial-3',
+        name: 'Mercurial 3',
+        tagline: 'Velocidad',
+        designs: nikeDesigns('mercurial-3', 'Mercurial 3').filter((d) => !d.id.includes('sin-cordones')),
+      },
+      {
         id: 'tiempo',
         name: 'Tiempo',
         tagline: 'Control y precisión',
