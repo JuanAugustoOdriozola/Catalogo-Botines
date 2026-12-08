@@ -388,6 +388,28 @@ export const CATALOG: Brand[] = [
     ],
   },
   {
+    id: 'Joma',
+    name: 'Joma',
+    models: [
+      {
+        id: 'joma',
+        name: 'Joma',
+        tagline: 'Comodidad',
+        designs: [
+          {
+            id: 'Joma-Futsal',
+            title: 'Joma ',
+            badge: 'Fútsal',
+            price: 140.000,
+            folder: 'joma/futsal',
+            layout: 'folders',
+            sizes: SIZES_X,
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'kids',
     name: 'Kids',
     models: [
