@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CATALOG } from "../data/catalogData";
+import { CATALOG as DEFAULT_CATALOG } from "../data/catalogData";
 import { loadVariants } from "../data/loadVariants";
 import { loadFolderVariants } from "../data/loadFolders";
 
-const WHATSAPP = "542314548984"; // 👈 poné tu número
-const STORAGE_KEY = "catalogo_botines_state_v1";
-const money = (n) => "$ " + n.toLocaleString("es-AR");
+const WHATSAPP_JUAN = "542314548984"; // Capital
+const WHATSAPP_PAKITO = "5492215434115"; // Henderson y la zona (221 543 4115)
+const money = (n) => "$ " + Number(n).toLocaleString("es-AR");
 
-function readSavedState() {
+function readSavedState(sourceCatalog, storageKey) {
   let saved = {};
 
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(storageKey);
     if (raw) saved = JSON.parse(raw);
   } catch {
     // ignorar si sessionStorage no está disponible
@@ -28,18 +28,19 @@ function readSavedState() {
     // ignorar si URLSearchParams falla
   }
 
-  const brand = CATALOG.find((b) => b.id === saved.brandId) ?? CATALOG[0];
+  const brand =
+    sourceCatalog.find((b) => b.id === saved.brandId) ?? sourceCatalog[0];
   const model =
-    brand.models.find((m) => m.id === saved.modelId) ?? brand.models[0];
+    brand?.models.find((m) => m.id === saved.modelId) ?? brand?.models[0];
   const design =
     model?.designs.find((d) => d.id === saved.designId) ?? model?.designs[0];
   const size =
-    typeof saved.size === "number" && design?.sizes.includes(saved.size)
+    typeof saved.size === "number" && design?.sizes?.includes(saved.size)
       ? saved.size
       : null;
 
   return {
-    brandId: brand.id,
+    brandId: brand?.id ?? null,
     modelId: model?.id ?? null,
     designId: design?.id ?? null,
     variantId: saved.variantId || null,
@@ -47,14 +48,27 @@ function readSavedState() {
   };
 }
 
-export default function Catalog() {
-  const initial = useMemo(() => readSavedState(), []);
+export default function Catalog({
+  items = DEFAULT_CATALOG,
+  kind = "boots", // "boots" | "gloves"
+  syncUrl = true,
+}) {
+  const isGloves = kind === "gloves";
+  const storageKey = isGloves
+    ? "catalogo_guantes_state_v1"
+    : "catalogo_botines_state_v1";
+
+  const initial = useMemo(
+    () => readSavedState(items, storageKey),
+    [items, storageKey]
+  );
 
   const [brandId, setBrandId] = useState(initial.brandId);
-  const brand = CATALOG.find((b) => b.id === brandId) ?? CATALOG[0];
+  const brand = items.find((b) => b.id === brandId) ?? items[0];
 
   const [modelId, setModelId] = useState(initial.modelId);
-  const model = brand.models.find((m) => m.id === modelId) ?? brand.models[0];
+  const model =
+    brand?.models.find((m) => m.id === modelId) ?? brand?.models[0];
 
   const [designId, setDesignId] = useState(initial.designId);
   const design =
@@ -68,7 +82,7 @@ export default function Catalog() {
           design.folder,
           design.prefix,
           design.colorNames,
-          design.merge,
+          design.merge
         );
   }, [design]);
 
@@ -78,6 +92,7 @@ export default function Catalog() {
   const [imgIdx, setImgIdx] = useState(0);
   const [size, setSize] = useState(initial.size);
   const [zoom, setZoom] = useState({ on: false, x: 50, y: 50 });
+  const [waModalOpen, setWaModalOpen] = useState(false);
   const touchX = useRef(null);
 
   useEffect(() => {
@@ -88,18 +103,20 @@ export default function Catalog() {
 
     try {
       window.sessionStorage.setItem(
-        STORAGE_KEY,
+        storageKey,
         JSON.stringify({
           brandId: activeBrandId,
           modelId: activeModelId,
           designId: activeDesignId,
           variantId: activeVariantId,
           size,
-        }),
+        })
       );
     } catch {
       // ignorar si el navegador bloquea storage
     }
+
+    if (!syncUrl) return;
 
     try {
       const params = new URLSearchParams();
@@ -117,7 +134,15 @@ export default function Catalog() {
     } catch {
       // ignorar si Safari restringe replaceState
     }
-  }, [brand?.id, model?.id, design?.id, variant?.id, size]);
+  }, [
+    storageKey,
+    syncUrl,
+    brand?.id,
+    model?.id,
+    design?.id,
+    variant?.id,
+    size,
+  ]);
 
   const reset = () => {
     setVariantId(null);
@@ -126,7 +151,7 @@ export default function Catalog() {
   };
 
   const pickBrand = (id) => {
-    const b = CATALOG.find((x) => x.id === id) ?? CATALOG[0];
+    const b = items.find((x) => x.id === id) ?? items[0];
     setBrandId(b.id);
     setModelId(b.models[0]?.id ?? null);
     setDesignId(b.models[0]?.designs[0]?.id ?? null);
@@ -134,7 +159,7 @@ export default function Catalog() {
   };
 
   const pickModel = (id) => {
-    const m = brand.models.find((x) => x.id === id);
+    const m = brand?.models.find((x) => x.id === id);
     if (!m) return;
     setModelId(m.id);
     setDesignId(m.designs[0]?.id ?? null);
@@ -151,20 +176,24 @@ export default function Catalog() {
     setImgIdx(0);
   };
 
-  // Navegación con flechas del teclado
+  // Navegación con flechas del teclado y cierre del modal con Escape
   useEffect(() => {
-    if (!variant) return;
     const onKey = (e) => {
+      if (e.key === "Escape") {
+        setWaModalOpen(false);
+        return;
+      }
+      if (waModalOpen || !variant?.images?.length) return;
       const n = variant.images.length;
       if (e.key === "ArrowRight") setImgIdx((i) => (i + 1) % n);
       if (e.key === "ArrowLeft") setImgIdx((i) => (i - 1 + n) % n);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [variant]);
+  }, [variant, waModalOpen]);
 
   const onMove = (e) => {
-    if (e.pointerType !== "mouse") return; // en celular no hay zoom por hover
+    if (e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
     setZoom({
       on: true,
@@ -178,33 +207,42 @@ export default function Catalog() {
   };
 
   const onTouchEnd = (e) => {
-    if (touchX.current === null || !variant) return;
+    if (touchX.current === null || !variant?.images?.length) return;
     const dx = e.changedTouches[0].clientX - touchX.current;
     touchX.current = null;
     const n = variant.images.length;
-    if (Math.abs(dx) > 40)
+    if (Math.abs(dx) > 40) {
       setImgIdx((i) => (dx < 0 ? (i + 1) % n : (i - 1 + n) % n));
+    }
   };
 
-  const waLink =
-    design && variant
-      ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-          `Me interesan los ${brand.name} ${design.title} (${variant.label})${size ? ` en el talle ${size}` : ""}`,
-        )}`
-      : "#";
+  const itemNoun = isGloves ? "los guantes" : "los botines";
+  const encodedText =
+    design && variant && brand
+      ? encodeURIComponent(
+          `Me interesan ${itemNoun} ${brand.name} ${design.title} (${variant.label})${size ? ` en el talle ${size}` : ""}`
+        )
+      : "";
+
+  const waJuanLink = encodedText
+    ? `https://wa.me/${WHATSAPP_JUAN}?text=${encodedText}`
+    : "#";
+  const waPakitoLink = encodedText
+    ? `https://wa.me/${WHATSAPP_PAKITO}?text=${encodedText}`
+    : "#";
 
   return (
     <div className="app">
       <header className="top">
         <h1>
-          Catálogo de <span>Botines</span>
+          Catálogo de <span>{isGloves ? "Guantes" : "Botines"}</span>
         </h1>
         <nav className="brands">
-          {CATALOG.map((b) => (
+          {items.map((b) => (
             <button
               key={b.id}
               type="button"
-              className={b.id === brandId ? "active" : ""}
+              className={b.id === brand?.id ? "active" : ""}
               onClick={() => pickBrand(b.id)}
             >
               {b.name}
@@ -213,11 +251,11 @@ export default function Catalog() {
         </nav>
       </header>
 
-      {brand.models.length === 0 && (
+      {brand && brand.models.length === 0 && (
         <p className="empty">Próximamente: {brand.name}.</p>
       )}
 
-      {brand.models.length > 0 && (
+      {brand && brand.models.length > 0 && (
         <>
           <div className="tabs">
             {brand.models.map((m) => (
@@ -286,7 +324,7 @@ export default function Catalog() {
                     onClick={() =>
                       setImgIdx(
                         (imgIdx - 1 + variant.images.length) %
-                          variant.images.length,
+                          variant.images.length
                       )
                     }
                   >
@@ -324,7 +362,7 @@ export default function Catalog() {
           <section className="info">
             <span className="badge">{design.badge}</span>
             <h2>{design.title}</h2>
-            <p className="desc">{design.description}</p>
+            {design.description && <p className="desc">{design.description}</p>}
             <p className="price">{money(design.price)}</p>
 
             <h3>
@@ -345,25 +383,72 @@ export default function Catalog() {
               ))}
             </div>
 
-              <h3>Talle (AR)</h3>
-              <div className="sizes">
-                {design.sizes.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    className={s === size ? "active" : ""}
-                    onClick={() => setSize(s)}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
+            <h3>{isGloves ? "Talle (Guante)" : "Talle (AR)"}</h3>
+            <div className="sizes">
+              {design.sizes?.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={s === size ? "active" : ""}
+                  onClick={() => setSize(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
 
-            <a className="cta" href={waLink} target="_blank" rel="noreferrer">
+            <button
+              type="button"
+              className="cta"
+              onClick={() => setWaModalOpen(true)}
+            >
               Consultar por WhatsApp
-            </a>
+            </button>
           </section>
         </main>
+      )}
+
+      {waModalOpen && (
+        <div
+          className="wa-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wa-modal-title"
+          onClick={() => setWaModalOpen(false)}
+        >
+          <div className="wa-modal" onClick={(e) => e.stopPropagation()}>
+            <h3 id="wa-modal-title">Elegí con quién hablar</h3>
+            <div className="wa-options">
+              <a
+                className="wa-option"
+                href={waJuanLink}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setWaModalOpen(false)}
+              >
+                <strong>Juan (Capital)</strong>
+                <span>WhatsApp · Capital</span>
+              </a>
+              <a
+                className="wa-option"
+                href={waPakitoLink}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setWaModalOpen(false)}
+              >
+                <strong>Pakito (Henderson y la zona)</strong>
+                <span>WhatsApp · 221 543 4115</span>
+              </a>
+            </div>
+            <button
+              type="button"
+              className="wa-close"
+              onClick={() => setWaModalOpen(false)}
+            >
+              Cancelar
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
