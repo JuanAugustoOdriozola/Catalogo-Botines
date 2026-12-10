@@ -4,7 +4,7 @@ import { CategorySplit } from "./components/CategorySplit";
 import { CATALOG } from "./data/catalogData";
 import { GLOVES_CATALOG } from "./data/glovesData";
 import glovesCoverImg from "./assets/portada/guantes/1.webp";
-import bootsCoverImg from "./assets/portada/botines/1.png";
+import bootsCoverImg from "./assets/portada/botines/1.webp";
 import "./App.css";
 
 const CAT_STORAGE_KEY = "catalogo_active_category_v1";
@@ -86,9 +86,6 @@ export default function App() {
   }
 
   const isBoots = category === "boots";
-  const nextCategory = isBoots ? "gloves" : "boots";
-  const nextImage = isBoots ? GLOVES_COVER : BOOTS_COVER;
-  const nextAlt = isBoots ? "Ir a catálogo de Guantes" : "Ir a catálogo de Botines";
 
   return (
     <div className="app-shell">
@@ -99,16 +96,6 @@ export default function App() {
           onClick={() => setCategory(null)}
         >
           ← Elegir catálogo
-        </button>
-
-        <button
-          type="button"
-          className="category-img-btn"
-          onClick={() => setCategory(nextCategory)}
-          aria-label={nextAlt}
-          title={nextAlt}
-        >
-          <img src={nextImage} alt={nextAlt} />
         </button>
       </div>
 
